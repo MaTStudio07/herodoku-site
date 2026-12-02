@@ -1,0 +1,135 @@
+@font-face {
+  font-family: "Baloo 2";
+  src: url("baloo-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F;
+}
+@font-face {
+  font-family: "Baloo 2";
+  src: url("baloo-latin-ext.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+:root {
+  color-scheme: dark;
+  --bg: #171122;
+  --fg: #fff4ea;
+  --muted: #ded2ea;
+  --gold: #ffd389;
+  --line: #80659677;
+  --display: "Baloo 2", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.landing {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.65 var(--body);
+}
+.shell { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: #171122; }
+.header-inner, .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  min-height: 4.5rem;
+}
+.landing nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+.landing nav a {
+  color: var(--muted);
+  padding-block: .45rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+.landing nav a:hover { color: var(--gold); }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--fg);
+  font: 800 1.6rem/1 var(--display);
+  text-decoration: none;
+}
+.brand img { border-radius: .55rem; }
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  min-height: 34rem;
+  padding-block: clamp(2.2rem, 6vw, 6rem);
+}
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse at 68% 44%, #482478 0, #2f194660 38%, transparent 70%);
+}
+.hero h1 { margin: 0; color: var(--gold); font: 800 clamp(3.5rem, 10vw, 7.25rem)/.9 var(--display); }
+.tagline { margin: .8rem 0 0; font: 800 clamp(1.45rem, 3vw, 2.45rem)/1.14 var(--display); }
+.intro { margin: 1rem 0 1.5rem; max-width: 29rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.12rem); }
+.button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  padding: .7rem 1.08rem;
+  border-radius: .65rem;
+  background: var(--gold);
+  color: #241528;
+  font-weight: 800;
+  text-decoration: none;
+}
+.button:hover { background: #ffe0a9; }
+.hero-art {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d1a46d;
+  border-radius: clamp(.85rem, 2.2vw, 1.65rem);
+  background: #281849;
+  box-shadow: 0 .8rem 2.6rem #0c0712bb, 0 0 4rem #8443bc38;
+}
+.hero-art img { display: block; width: 100%; height: auto; }
+.showcase {
+  padding-block: clamp(2.8rem, 6.8vw, 5.3rem);
+  border-block: 1px solid var(--line);
+  background: linear-gradient(158deg, #231732, #191222 66%);
+}
+.section-intro { max-width: 40rem; margin-bottom: 2.1rem; }
+.section-intro h2 { margin: 0 0 .5rem; font: 800 clamp(2rem, 5vw, 3rem)/1.05 var(--display); }
+.section-intro p, .screen p, .footer-inner p { margin: 0; color: var(--muted); }
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.screen { margin: 0; min-width: 0; }
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #241a3a;
+}
+.screen h3 { margin: .85rem 0 .18rem; color: var(--gold); font: 800 1.5rem/1.2 var(--display); }
+.site-footer { padding-block: .75rem; }
+.doc .back { display: inline-flex; margin-bottom: .4rem; }
+@media (max-width: 50rem) {
+  .shell { width: min(100% - 2rem, 34rem); }
+  .header-inner { padding-block: .75rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.7rem; min-height: 0; padding-block: 2.5rem; }
+  .hero-copy { text-align: center; }
+  .intro { margin-inline: auto; }
+  .hero-art { width: min(100%, 27rem); justify-self: center; }
+  .screens { grid-template-columns: 1fr; }
+  .screen { width: min(100%, 26.25rem); margin-inline: auto; }
+}
+@media (max-width: 24rem) {
+  .landing nav { gap: .25rem .95rem; }
+  .hero h1 { font-size: clamp(2.8rem, 13vw, 3.7rem); }
+}
